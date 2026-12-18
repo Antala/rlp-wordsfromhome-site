@@ -44,7 +44,7 @@ The palette comes from the app icon: teal `#0F5E63`, cream `#FFF8EE` and orange 
 
 `public/images/icon.svg`, `public/images/mark.svg` and `public/favicon.svg` are drawn from `store/icon/` in rlp-app, and `public/favicon.png` and `public/apple-touch-icon.png` are resized from its `icon.png`. The feature icons are inline SVG drawn for this site. The Point and consent screenshots are cropped and resized from `store/screenshots/play-phone/`. The home screenshot is from the iOS Simulator (iPhone 17 Pro Max, light appearance, status bar at 9:41) running rlp-app's main branch with a pack's files placed in the app's container, cropped below the title so that no language is named. All have their metadata stripped; retake them when the app's screens change.
 
-The Point screenshot shows photos from the app's library, from Wikimedia Commons, resized. Those under CC BY, credited on the home page:
+The Point screenshot shows photos from the app's library, from Wikimedia Commons, cropped and resized. Those under CC BY, credited on the home page:
 
 - [“Hope Valley Engine Company No. 6”](https://commons.wikimedia.org/wiki/File:Hope_Valley_Engine_Company_No._6.jpg) by Candeadly, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - [“Pills”](https://commons.wikimedia.org/wiki/File:Pills_-_Flickr_-_Rod_Senna.jpg) by Rodrigo Senna, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
