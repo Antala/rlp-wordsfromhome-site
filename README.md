@@ -10,7 +10,7 @@ public/            the site, served as it is
   404.html         page not found
   style.css        the one stylesheet, light and dark
   _headers         security headers, including a content security policy
-  images/          screenshots and the app icon
+  images/          the app icon and mark as SVG, and screenshots
 scripts/check_site.py   the checks `make test` runs
 wrangler.jsonc     Cloudflare Workers static assets
 ```
@@ -35,9 +35,13 @@ make serve    # wrangler dev, with clean URLs and the 404 page as deployed (need
 
 `wrangler.jsonc` serves `public/` as a Worker named `rlp-wordsfromhome-site`, with `/privacy` and `/support` as clean URLs and `404.html` for anything else. Deploy with `npx wrangler deploy`. TODO: add the wordsfromhome.app custom domain route to `wrangler.jsonc` once the zone is on the Cloudflare account.
 
+## Design
+
+The palette comes from the app icon: teal `#0F5E63`, cream `#FFF8EE` and orange `#F2A541`, with a darker teal and lighter text in the dark theme. Every text colour meets WCAG AA; orange is only a background behind dark text, or decoration. Fonts are the system's own.
+
 ## Images
 
-`public/images/icon-96.png`, `public/favicon.png` and `public/apple-touch-icon.png` are resized from `store/icon/icon.png` in rlp-app, and the screenshots are cropped and resized from `store/screenshots/play-phone/`. Retake them when the app's screens change.
+`public/images/icon.svg`, `public/images/mark.svg` and `public/favicon.svg` are drawn from `store/icon/` in rlp-app, and `public/favicon.png` and `public/apple-touch-icon.png` are resized from its `icon.png`. The feature icons are inline SVG drawn for this site. The screenshots are cropped and resized from `store/screenshots/play-phone/`, with their metadata stripped; retake them when the app's screens change.
 
 ## Licence
 
