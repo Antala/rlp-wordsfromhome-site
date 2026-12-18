@@ -70,4 +70,4 @@ The clock, ambulance, thermometer and bandage are public domain or CC0. A new sc
 
 [CC BY 4.0](LICENSE), except the third-party photos in the screenshots and videos, which keep their own licences, listed above and on `/review/`.
 
-The Worker, `src/worker.mjs`, and its tests, `tests/worker.test.mjs`, are under [AGPL-3.0](LICENSE-AGPL), like the code in the project's other repositories.
+The Worker, `src/worker.mjs`, and its tests, `tests/worker.test.mjs`, are under [AGPL-3.0](LICENSE-AGPL).
