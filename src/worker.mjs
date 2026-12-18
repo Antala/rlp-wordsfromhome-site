@@ -10,9 +10,10 @@ export default {
     const headers = new Headers(asset.headers);
     headers.set("accept-ranges", "bytes");
     const range = request.headers.get("range");
-    // A range is valid only against the version it was asked of, so a stale If-Range gets the whole file.
+    // A range is valid only against the version it was asked of, which only a strong tag pins down,
+    // so a stale or weak If-Range gets the whole file.
     const ifRange = request.headers.get("if-range");
-    const stale = ifRange !== null && ifRange !== asset.headers.get("etag");
+    const stale = ifRange !== null && (ifRange.startsWith("W/") || ifRange !== asset.headers.get("etag"));
     if (request.method !== "GET" || !range || stale) {
       return new Response(asset.body, { status: 200, headers });
     }
@@ -45,6 +46,9 @@ function parseRange(range, size) {
   const match = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
   if (!match || (match[1] === "" && match[2] === "")) {
     return null;
+  }
+  if (size === 0) {
+    return "unsatisfiable";
   }
 
   if (match[1] === "") {

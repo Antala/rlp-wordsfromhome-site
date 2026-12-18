@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import worker from "../src/worker.js";
+import worker from "../src/worker.mjs";
 
 const body = new Uint8Array(Array.from({ length: 1000 }, (_, index) => index % 256));
 
@@ -9,6 +9,12 @@ const env = {
   ASSETS: {
     async fetch(request) {
       const path = new URL(request.url).pathname;
+      if (path === "/review/empty.mp4") {
+        return new Response(new Uint8Array(0), { headers: { "content-type": "video/mp4" } });
+      }
+      if (path === "/review/weak.mp4") {
+        return new Response(body, { headers: { "content-type": "video/mp4", etag: 'W/"v1"' } });
+      }
       if (path !== "/review/ios.mp4") {
         return new Response("not found", { status: 404 });
       }
@@ -77,6 +83,17 @@ test("an If-Range that matches returns the range, and one that does not returns 
   const stale = await get("/review/ios.mp4", "bytes=0-99", { headers: { "if-range": '"v0"' } });
   assert.equal(stale.status, 200);
   assert.equal((await stale.arrayBuffer()).byteLength, 1000);
+});
+
+test("a weak If-Range never matches", async () => {
+  const response = await get("/review/weak.mp4", "bytes=0-99", { headers: { "if-range": 'W/"v1"' } });
+  assert.equal(response.status, 200);
+});
+
+test("any range of an empty file is unsatisfiable", async () => {
+  const response = await get("/review/empty.mp4", "bytes=-10");
+  assert.equal(response.status, 416);
+  assert.equal(response.headers.get("content-range"), "bytes */0");
 });
 
 test("a HEAD advertises ranges without a body", async () => {

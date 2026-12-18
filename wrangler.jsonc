@@ -1,6 +1,6 @@
 {
   "name": "rlp-wordsfromhome-site",
-  "main": "src/worker.js",
+  "main": "src/worker.mjs",
   "compatibility_date": "2026-12-18",
   "routes": [{ "pattern": "wordsfromhome.app", "custom_domain": true }],
   "assets": {
@@ -9,7 +9,7 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
     "binding": "ASSETS",
-    // Sends the videos through src/worker.js, which answers byte-range requests.
+    // Sends the videos through src/worker.mjs, which answers byte-range requests.
     "run_worker_first": ["/review/*.mp4"]
   }
 }

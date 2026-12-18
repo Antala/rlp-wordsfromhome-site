@@ -15,7 +15,7 @@ public/                 the site, served as it is
   review/               for App Review and anyone trying the app: a demo language pack at /review/pack.json,
                         two videos of the app, ios.mp4 and android.mp4, and a page linking them at /review/
 scripts/check_site.py   the checks `make test` runs
-src/worker.js           answers byte-range requests for the review videos, which players need
+src/worker.mjs           answers byte-range requests for the review videos, which players need
 tests/                  unit tests for those checks and for the Worker
 wrangler.jsonc          Cloudflare Workers static assets, with the Worker in front of /review/*.mp4
 ```
@@ -38,7 +38,7 @@ make serve    # wrangler dev, with clean URLs and the 404 page as deployed (need
 
 ## Deploy
 
-`wrangler.jsonc` serves `public/` as a Worker named `rlp-wordsfromhome-site`, with `/getting-started`, `/privacy` and `/support` as clean URLs and `404.html` for anything else, at wordsfromhome.app. Static assets alone ignore a `Range` header, so `src/worker.js` runs first for `/review/*.mp4` and answers it with 206 Partial Content. Deploy with `npx wrangler deploy`.
+`wrangler.jsonc` serves `public/` as a Worker named `rlp-wordsfromhome-site`, with `/getting-started`, `/privacy` and `/support` as clean URLs and `404.html` for anything else, at wordsfromhome.app. Static assets alone ignore a `Range` header, so `src/worker.mjs` runs first for `/review/*.mp4` and answers it with 206 Partial Content. Deploy with `npx wrangler deploy`.
 
 ## Design
 
