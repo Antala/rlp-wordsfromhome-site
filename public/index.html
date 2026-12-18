@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Words from Home: a phrasebook and recorder for your language</title>
+  <title>Words from Home: your language, in your voice</title>
   <meta name="description" content="Words from Home is a free phrasebook and voice recorder that helps a community put its own language on a phone, one recorded phrase at a time, with every speaker's consent.">
+  <meta name="theme-color" content="#0f5e63">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/style.css">
@@ -13,7 +15,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site">
     <div class="wrap">
-      <a class="brand" href="/"><img src="/images/icon-96.png" alt="" width="36" height="36">Words from Home</a>
+      <a class="brand" href="/"><img src="/images/mark.svg" alt="" width="26" height="32">Words from Home</a>
       <nav aria-label="Main">
         <ul>
           <li><a href="/" aria-current="page">Home</a></li>
@@ -25,67 +27,116 @@
   </header>
 
   <main id="main">
-    <div class="wrap">
-      <h1>Your language, in your voice</h1>
-      <p class="lead">Words from Home is a phrasebook and voice recorder for languages that phones don't speak yet.</p>
-      <p>Many languages have no translation app, no keyboard on most phones and no speech recognition. Words from Home lets a community build those tools itself, one recorded phrase at a time, with every speaker's consent.</p>
-      <!-- TODO: replace with the Google Play and App Store badges and links once the app is live. -->
-      <p class="soon">Coming soon to Google Play and the App Store</p>
-
-      <h2>What it does</h2>
-      <ul class="features">
-        <li>
-          <h3>Phrasebook</h3>
-          <p>Everyday phrases for the doctor, the school, the pharmacy and government offices, grouped by topic, with recordings by people who speak the language.</p>
-        </li>
-        <li>
-          <h3>Point</h3>
-          <p>Photos of everyday things, such as an ambulance, medicine or a bus, to point at when words fail, each with its name in the language.</p>
-        </li>
-        <li>
-          <h3>Record and check</h3>
-          <p>Register a speaker with a random number, never a name. They choose how their voice may be used, and can withdraw at any time. Then record them saying phrases, and let other speakers listen and check each recording.</p>
-        </li>
-        <li>
-          <h3>Share with your community</h3>
-          <p>Recordings stay on the phone until you export them for your community's data keeper, or until the phone joins your community's own server.</p>
-        </li>
-        <li>
-          <h3>Speech to text on the phone</h3>
-          <p>Where a speech model exists for the language, download it once and the phone suggests the text of a recording, without a network connection.</p>
-        </li>
-        <li>
-          <h3>One app, many languages</h3>
-          <p>Each language is a pack of phrases, pictures and settings that a community publishes. The app comes with none: you add your language from a link or a code.</p>
-        </li>
-      </ul>
-
-      <h2>See it</h2>
-      <div class="shots">
-        <figure>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div>
+          <img class="app-icon" src="/images/icon.svg" alt="" width="88" height="88">
+          <h1 id="hero-title">Words from Home</h1>
+          <p class="tagline">Your language, in your voice</p>
+          <p class="intro">A phrasebook and voice recorder for languages that phones don't speak yet, built by the community that speaks them, one recorded phrase at a time.</p>
+          <!-- TODO: replace with the Google Play and App Store badges and links once the app is live. -->
+          <p class="soon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Coming soon to Google Play and the App Store
+          </p>
+        </div>
+        <figure class="phone hero-phone">
           <img src="/images/home.webp" width="540" height="998" alt="The app's home screen, with large buttons for Phrasebook, Point, Record, Check, Speakers, Export and Settings.">
-          <figcaption>A large button for each task.</figcaption>
-        </figure>
-        <figure>
-          <img src="/images/point.webp" width="540" height="998" alt="The Point screen, with photos of a clock, an ambulance, a fire engine, medicines and other everyday things, grouped by topic.">
-          <figcaption>Point at a picture when words fail.</figcaption>
-        </figure>
-        <figure class="wide">
-          <img src="/images/consent.webp" width="540" height="282" alt="Consent choices: played to others in the phrasebook, used to train speech and translation tools, and shared outside the project, each with its own tick box.">
-          <figcaption>Each speaker chooses how their recordings may be used.</figcaption>
         </figure>
       </div>
+    </section>
 
-      <h2>Private by design</h2>
-      <p>No account, no ads and no tracking. A speaker is a random number, never a name. Nothing leaves the phone unless you export it, or the phone joins the server your community runs. Read the <a href="/privacy">privacy policy</a> for the details.</p>
+    <section class="section" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">What it does</span>
+          <h2 id="features-title">Help today, and a language on the phone tomorrow</h2>
+          <p>Many languages have no translation app, no keyboard on most phones and no speech recognition. A recording made with Words from Home can help someone at the doctor's today, and help the community build those tools for itself.</p>
+        </div>
+        <ul class="features">
+          <li class="feature">
+            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1.4 6-1.2 9 .8 3-2 6-2.2 9-.8V19c-3-1.4-6-1.2-9 .8-3-2-6-2.2-9-.8z"/><path d="M12 6.3v13.5"/></svg></span>
+            <h3>Phrasebook</h3>
+            <p>Everyday phrases for the doctor, the school, the pharmacy and government offices, grouped by topic, with recordings by people who speak the language.</p>
+          </li>
+          <li class="feature">
+            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 15.5l-5-5-9 8.5"/></svg></span>
+            <h3>Point</h3>
+            <p>Photos of everyday things, such as an ambulance, medicine or a bus, to point at when words fail, each with its name in the language.</p>
+          </li>
+          <li class="feature">
+            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg></span>
+            <h3>Record with consent</h3>
+            <p>Each speaker is a random number, never a name. They choose how their voice may be used before anything is recorded, and can withdraw at any time.</p>
+          </li>
+          <li class="feature">
+            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M9.5 10.5l2 2 3.5-4"/></svg></span>
+            <h3>Works offline</h3>
+            <p>The phrasebook, pictures, recording and checking all work without a connection. Where a speech model exists for the language, the phone can even suggest the text of a recording by itself.</p>
+          </li>
+          <li class="feature">
+            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.4-3.1 8-7.5 9.5-4.4-1.5-7.5-5.1-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>
+            <h3>Your data stays yours</h3>
+            <p>No account, no ads and no tracking. Recordings stay on the phone until you export them for your community, or the phone joins your community's own server.</p>
+            <a class="more" href="/privacy">Read the privacy policy</a>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-      <h2>Open source</h2>
-      <p>Words from Home is part of the <a href="https://refugeelanguageproject.org">Refugee Language Project</a>, built with refugee communities. The app is open source under the AGPL, and its <a href="https://github.com/Antala/rlp-app">source is on GitHub</a>. It is published by Antala.</p>
-    </div>
+    <section class="section section-tint" aria-labelledby="see-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">See it</span>
+          <h2 id="see-title">Large buttons, clear pictures, and the speaker's own choices</h2>
+        </div>
+        <div class="showcase">
+          <figure class="phone shot">
+            <img src="/images/point.webp" width="540" height="998" loading="lazy" alt="The Point screen, with photos of a clock, an ambulance, a fire engine, medicines and other everyday things, grouped by topic.">
+          </figure>
+          <div>
+            <h3>Point at a picture when words fail</h3>
+            <p>Find a thing by topic or by searching, tap it, and show the screen. The picture fills it, with its name in English and in the language, and a recording to play where there is one.</p>
+          </div>
+        </div>
+        <div class="showcase flip">
+          <figure class="card-shot shot">
+            <img src="/images/consent.webp" width="540" height="282" loading="lazy" alt="Consent choices: played to others in the phrasebook, used to train speech and translation tools, and shared outside the project, each with its own tick box.">
+          </figure>
+          <div>
+            <h3>Every speaker chooses</h3>
+            <p>Before anyone is recorded, the app plays or shows the community's consent explanation, and the speaker says yes or no to each use of their voice:</p>
+            <ul class="ticks">
+              <li>played to others in the phrasebook</li>
+              <li>used to train speech and translation tools</li>
+              <li>shared outside the project</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="languages-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">One app, many languages</span>
+          <h2 id="languages-title">Each language is a pack its community publishes</h2>
+          <p>The app comes with no language. A community publishes its phrases, pictures and settings as a language pack, and you add it from a link or a code. Words from Home is part of the <a href="https://refugeelanguageproject.org">Refugee Language Project</a>, built with refugee communities, and the app is open source under the AGPL, with its <a href="https://github.com/Antala/rlp-app">source on GitHub</a>.</p>
+        </div>
+        <div class="promise">
+          <div>
+            <h2>Private by design</h2>
+            <p>A speaker is a random number, never a name. Nothing leaves the phone unless you export it, or the phone joins the server your community runs.</p>
+          </div>
+          <a class="button" href="/privacy">Read the privacy policy</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site">
     <div class="wrap">
+      <p class="footer-brand"><img src="/images/icon.svg" alt="" width="44" height="44"><span><strong>Words from Home</strong> Your language, in your voice</span></p>
       <ul>
         <li><a href="/privacy">Privacy policy</a></li>
         <li><a href="/support">Support</a></li>
@@ -93,7 +144,7 @@
         <li><a href="https://github.com/Antala/rlp-app">App source</a></li>
         <li><a href="https://github.com/Antala/rlp-wordsfromhome-site">Site source</a></li>
       </ul>
-      <p>Words from Home is published by Antala. This site is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      <p class="fine">Words from Home is published by Antala. This site is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
     </div>
   </footer>
 </body>
