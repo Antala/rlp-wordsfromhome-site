@@ -12,6 +12,7 @@ public/                 the site, served as it is
   style.css             the one stylesheet, light and dark
   _headers              security headers, including a content security policy
   images/               the app icon and mark as SVG, and screenshots
+  review/               a demo language pack for App Review and for trying the app, at /review/pack.json
 scripts/check_site.py   the checks `make test` runs
 tests/                  unit tests for those checks
 wrangler.jsonc          Cloudflare Workers static assets
@@ -54,6 +55,10 @@ The Point screenshot shows photos from the app's library, from Wikimedia Commons
 - [“Corona surgical face mask”](https://commons.wikimedia.org/wiki/File:Corona_surgical_face_mask_(50576541318).jpg) by dronepicr, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
 
 The clock, ambulance, thermometer and bandage are public domain or CC0. A new screenshot showing other photos must credit them the same way, from `assets/pictures/photos/credits.json` in rlp-app.
+
+## Review pack
+
+`public/review/` is a made-up language pack, "My language", for App Review and for anyone trying the app: add it by pasting `https://wordsfromhome.app/review/pack.json` on Add a language. It is rlp-docs' starter pack with a consent explanation that says it is a demo, a generated tone as its audio, and the placeholder flag off, so that a release build can register a speaker. It names no real language, community, place or person. Check it after any change by running `go run ./cmd/rlp-backend pack check <this repository>/public/review` in an rlp-backend checkout, keep each file's size and SHA-256 in `pack.json` up to date, and raise `version` with every change, and `consent_explanation.version` whenever its text or audio changes, as a phone that has the pack takes an update only when `version` changes.
 
 ## Licence
 
