@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-only
 // Answers byte-range requests for the assets routed here, as static assets alone return the
 // whole file, and Safari will not play a video from a server that does that.
 export default {
