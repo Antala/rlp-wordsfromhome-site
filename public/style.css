@@ -103,7 +103,7 @@ code {
 }
 
 /* The ring keeps at least 3:1 against whatever it sits on: dark orange on cream, light orange on
-   the dark theme, and cream on teal. */
+   the dark theme, and cream on teal, including the teal skip link. */
 header.site,
 .hero,
 .page-hero,
@@ -113,6 +113,7 @@ footer.site {
 }
 
 .skip {
+  --focus: var(--cream);
   position: absolute;
   left: -999px;
 }
@@ -123,7 +124,13 @@ footer.site {
   z-index: 2;
   padding: 0.5rem 1rem;
   border-radius: 0.5rem;
-  background: var(--surface);
+  background: var(--teal);
+  color: var(--cream);
+}
+
+/* Draw the skip link's ring inside its teal background, where cream keeps 7:1. */
+.skip:focus-visible {
+  outline-offset: -5px;
 }
 
 .wrap {
