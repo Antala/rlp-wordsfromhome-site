@@ -408,6 +408,12 @@ header.site nav a[aria-current="page"] {
   line-height: 1.5;
 }
 
+.card-shot figcaption {
+  margin: 0.6rem 0.3rem 0.2rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
 .card-shot {
   max-width: 24rem;
   margin: 0;
