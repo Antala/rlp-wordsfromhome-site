@@ -15,7 +15,7 @@ public/                 the site, served as it is
   review/               for App Review and anyone trying the app: a demo language pack at /review/pack.json,
                         two videos of the app, ios.mp4 and android.mp4, and a page linking them at /review/
 scripts/check_site.py   the checks `make test` runs
-src/worker.mjs           answers byte-range requests for the review videos, which players need
+src/worker.mjs          answers byte-range requests for the review videos, which players need
 tests/                  unit tests for those checks and for the Worker
 wrangler.jsonc          Cloudflare Workers static assets, with the Worker in front of /review/*.mp4
 ```
