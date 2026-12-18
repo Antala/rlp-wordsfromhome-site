@@ -266,6 +266,22 @@ header.site nav a[aria-current="page"] {
   flex: none;
 }
 
+.hero-start {
+  margin: 1rem 0 0;
+}
+
+/* Outlined, so that the one link in the hero does not look like the coming-soon notice beside it. */
+.hero-start .button {
+  padding: 0.6rem 1.2rem;
+  border: 2px solid var(--orange);
+  background: transparent;
+  color: var(--cream);
+}
+
+.hero-start .button:hover {
+  background: rgb(242 165 65 / 0.18);
+}
+
 .hero-phone {
   justify-self: center;
 }
