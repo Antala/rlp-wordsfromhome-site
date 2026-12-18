@@ -8,9 +8,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from check_site import check_site  # noqa: E402
 
 
-def page(body: str, *, lang: str = ' lang="en"', title: str = "A page") -> str:
-    return f"""<!doctype html>
-<html{lang}>
+def page(body: str, *, lang: str = ' lang="en"', title: str = "A page", doctype: str = "<!doctype html>\n") -> str:
+    return f"""{doctype}<html{lang}>
 <head>
   <meta charset="utf-8">
   <title>{title}</title>
@@ -27,7 +26,7 @@ class CheckSiteTest(unittest.TestCase):
     def setUp(self) -> None:
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
-        self.public = Path(directory.name)
+        self.public = Path(directory.name) / "public"
         self.write("index.html", page('<h1 id="top">Home</h1>\n<p><a href="/privacy#who">Privacy</a></p>'))
         self.write("privacy.html", page('<h2 id="who">Who</h2>\n<p><a href="/">Home</a></p>'))
         self.write("404.html", page("<h1>Not found</h1>"))
@@ -63,6 +62,16 @@ class CheckSiteTest(unittest.TestCase):
 
     def test_self_closing_svg_elements_pass(self) -> None:
         self.assertEqual(self.errors_with('<svg viewBox="0 0 24 24"><path d="M0 0h1"/></svg>'), [])
+
+    def test_a_page_without_a_doctype_fails(self) -> None:
+        self.assertFault(self.errors_with("<p>Text</p>", doctype=""), "no <!doctype html>")
+
+    def test_an_end_tag_on_a_void_element_fails(self) -> None:
+        self.assertFault(self.errors_with('<img src="/images/mark.svg" alt=""></img>'), "</img> closes a void element")
+
+    def test_a_link_outside_the_site_fails(self) -> None:
+        (self.public.parent / "outside.html").write_text(page("<p>Outside</p>"), encoding="utf-8")
+        self.assertFault(self.errors_with('<a href="../outside.html">Out</a>'), "../outside.html does not resolve")
 
     def test_a_page_without_lang_fails(self) -> None:
         self.assertFault(self.errors_with("<p>Text</p>", lang=""), "no lang")

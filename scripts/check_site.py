@@ -1,7 +1,17 @@
 #!/usr/bin/env python3
-"""Checks the static site in a directory: well-formed HTML, a title and lang on
-every page, internal links and assets that resolve, and nothing loaded from
-another site.
+"""Checks the static site in a directory, failing on any of these:
+
+- a page without <!doctype html>, a lang on <html> or a non-empty <title>
+- HTML that is not well-formed: an element never closed, an end tag that closes the wrong element,
+  an end tag on a void element such as </img>, or a self-closing element outside SVG and MathML
+- an attribute repeated on one element, an id repeated on one page, or an <img> without alt
+- a <script>, a <style> or a style attribute
+- an internal link or asset that resolves to no file inside the directory, served as Workers
+  static assets serve it (/privacy from privacy.html), or a #fragment naming no id on its page
+- a src or other non-link URL that loads from another site, or a link to another site without https
+- a stylesheet that imports or loads a url() from another site
+- a served file with a TODO that names someone, as in TODO(name)
+- no 404.html
 
 Usage: check_site.py <public directory>
 """
