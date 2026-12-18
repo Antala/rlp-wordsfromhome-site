@@ -1,0 +1,59 @@
+// Answers byte-range requests for the assets routed here, as static assets alone return the
+// whole file, and Safari will not play a video from a server that does that.
+export default {
+  async fetch(request, env) {
+    const asset = await env.ASSETS.fetch(request);
+    if (asset.status !== 200) {
+      return asset;
+    }
+
+    const headers = new Headers(asset.headers);
+    headers.set("accept-ranges", "bytes");
+    const range = request.headers.get("range");
+    if (request.method !== "GET" || !range) {
+      return new Response(asset.body, { status: 200, headers });
+    }
+
+    const body = await asset.arrayBuffer();
+    const size = body.byteLength;
+    const bounds = parseRange(range, size);
+    if (bounds === null) {
+      return new Response(body, { status: 200, headers });
+    }
+    if (bounds === "unsatisfiable") {
+      return new Response(null, { status: 416, headers: { "content-range": `bytes */${size}` } });
+    }
+
+    const [start, end] = bounds;
+    headers.set("content-range", `bytes ${start}-${end}/${size}`);
+    headers.set("content-length", String(end - start + 1));
+    return new Response(body.slice(start, end + 1), { status: 206, headers });
+  },
+};
+
+// Returns the inclusive [start, end] of a single byte range, "unsatisfiable" when it starts past
+// the file, or null for anything else, which is served whole.
+function parseRange(range, size) {
+  const match = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+  if (!match || (match[1] === "" && match[2] === "")) {
+    return null;
+  }
+
+  if (match[1] === "") {
+    const length = Number(match[2]);
+    if (length === 0) {
+      return "unsatisfiable";
+    }
+    return [Math.max(size - length, 0), size - 1];
+  }
+
+  const start = Number(match[1]);
+  const end = match[2] === "" ? size - 1 : Math.min(Number(match[2]), size - 1);
+  if (start >= size) {
+    return "unsatisfiable";
+  }
+  if (end < start) {
+    return null;
+  }
+  return [start, end];
+}
