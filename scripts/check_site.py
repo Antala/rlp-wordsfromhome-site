@@ -47,7 +47,9 @@ class Page(HTMLParser):
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         self._attributes(tag, attrs)
-        if tag not in VOID_ELEMENTS:
+        # Inside SVG and MathML, any element may close itself.
+        foreign = any(name in ("svg", "math") for name, _ in self.open)
+        if tag not in VOID_ELEMENTS and not foreign:
             self.errors.append(f"line {self.getpos()[0]}: <{tag}/> is not a void element")
 
     def handle_endtag(self, tag: str) -> None:
@@ -81,6 +83,9 @@ class Page(HTMLParser):
             self.errors.append(f"line {line}: <img> has no alt")
         if tag == "script":
             self.errors.append(f"line {line}: <script> is not allowed")
+        # The content security policy allows only the site's own stylesheet.
+        if tag == "style" or "style" in values:
+            self.errors.append(f"line {line}: inline style on <{tag}> is blocked by the content security policy")
         if element_id := values.get("id"):
             if element_id in self.ids:
                 self.errors.append(f"line {line}: id {element_id} repeated")
