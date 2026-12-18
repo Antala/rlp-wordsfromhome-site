@@ -15,13 +15,14 @@ public/                 the site, served as it is
   review/               for App Review and anyone trying the app: a demo language pack at /review/pack.json,
                         two videos of the app, ios.mp4 and android.mp4, and a page linking them at /review/
 scripts/check_site.py   the checks `make test` runs
-tests/                  unit tests for those checks
-wrangler.jsonc          Cloudflare Workers static assets
+src/worker.mjs          answers byte-range requests for the review videos, which players need
+tests/                  unit tests for those checks and for the Worker
+wrangler.jsonc          Cloudflare Workers static assets, with the Worker in front of /review/*.mp4
 ```
 
 ## Rules
 
-- Plain HTML and CSS: no framework, no build step, no JavaScript.
+- Plain HTML and CSS: no framework, no build step, no JavaScript in the pages.
 - No analytics, trackers, cookies, or fonts, scripts or images from another site. The content security policy in `_headers` enforces it in the browser.
 - The app is generic: name no language, community, town or person. The repo is public, so a TODO names no one: plain `TODO:`, which `make test` enforces in `public/`.
 - Every statement in the privacy policy and the Getting started page must be true of the app's code. Check each against `rlp-app` before changing it. Change the policy, with its "last updated" date, whenever the app changes what it stores or sends, and Getting started whenever it changes how a language is added or a speaker registered.
@@ -30,14 +31,14 @@ wrangler.jsonc          Cloudflare Workers static assets
 ## Check and preview
 
 ```sh
-make test     # the checker's own tests, then: well-formed HTML, a title and lang on every page, internal links, anchors and assets resolve,
+make test     # the checker's own tests and the Worker's (needs Node), then: well-formed HTML, a title and lang on every page, internal links, anchors and assets resolve,
               # nothing loaded from another site, and no TODO naming a person
 make serve    # wrangler dev, with clean URLs and the 404 page as deployed (needs Node)
 ```
 
 ## Deploy
 
-`wrangler.jsonc` serves `public/` as a Worker named `rlp-wordsfromhome-site`, with `/getting-started`, `/privacy` and `/support` as clean URLs and `404.html` for anything else, at wordsfromhome.app. Deploy with `npx wrangler deploy`.
+`wrangler.jsonc` serves `public/` as a Worker named `rlp-wordsfromhome-site`, with `/getting-started`, `/privacy` and `/support` as clean URLs and `404.html` for anything else, at wordsfromhome.app. Static assets alone ignore a `Range` header, so `src/worker.mjs` runs first for `/review/*.mp4` and answers it with 206 Partial Content. Deploy with `npx wrangler deploy`.
 
 ## Design
 
