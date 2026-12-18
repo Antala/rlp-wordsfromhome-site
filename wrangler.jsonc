@@ -1,0 +1,11 @@
+{
+  "name": "rlp-wordsfromhome-site",
+  "compatibility_date": "2026-12-18",
+  // TODO: add "routes": [{ "pattern": "wordsfromhome.app", "custom_domain": true }] once the zone is on this account.
+  "assets": {
+    "directory": "./public",
+    // Serves privacy.html at /privacy and redirects /privacy.html there.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

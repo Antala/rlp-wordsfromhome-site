@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy: Words from Home</title>
+  <meta name="description" content="What the Words from Home app keeps on the phone, when it uses the internet, what it uploads to a community's server, and how a speaker withdraws.">
+  <meta name="theme-color" content="#0f5e63">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/images/mark.svg" alt="" width="26" height="32">Words from Home</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/privacy" aria-current="page">Privacy</a></li>
+          <li><a href="/support">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap narrow">
+        <h1>Privacy policy</h1>
+        <p>Last updated <time datetime="2026-12-18">18 December 2026</time></p>
+      </div>
+    </section>
+    <div class="wrap narrow prose">
+      <p>This policy covers the Words from Home app for Android and iOS. It says what the app keeps, what it sends and to whom, and how a speaker withdraws.</p>
+
+      <div class="summary">
+        <h2 id="summary">In short</h2>
+        <ul>
+          <li>There is no account, no advertising, no analytics and no crash reporting.</li>
+          <li>A speaker is a random number, never a name. The app does not store names, phone numbers or locations.</li>
+          <li>Recordings stay on the phone unless you export them yourself, or the phone joins your community's server.</li>
+          <li>Only speakers who agreed to training or sharing are ever uploaded or exported. The one exception is a withdrawal: it passes on four details of a withdrawn speaker, whatever they agreed to, so that they can be removed everywhere.</li>
+          <li>A speaker can withdraw at any time. Their recordings are deleted on the phone, and the withdrawal is sent to the server if the phone has sent them there and is still joined to it.</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="On this page">
+        <ol>
+          <li><a href="#publisher">Who publishes the app</a></li>
+          <li><a href="#on-the-phone">What the app keeps on the phone</a></li>
+          <li><a href="#internet">When the app uses the internet</a></li>
+          <li><a href="#uploads">What goes to a community's server</a></li>
+          <li><a href="#operators">Servers run by communities</a></li>
+          <li><a href="#export">Export and share</a></li>
+          <li><a href="#withdrawal">Withdrawal</a></li>
+          <li><a href="#permissions">Permissions</a></li>
+          <li><a href="#children">Children</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="publisher">Who publishes the app</h2>
+      <p>Words from Home is published by Antala, as part of the <a href="https://refugeelanguageproject.org">Refugee Language Project</a>. The app is open source, and anyone can read its <a href="https://github.com/Antala/rlp-app">source code on GitHub</a>.</p>
+      <p>The app has no server of its own. It contacts only the addresses described under <a href="#internet">When the app uses the internet</a>.</p>
+      <!-- TODO: say whether Antala itself runs any community's server, and if so, link that server's own policy. -->
+      <p>There is no account to create and nothing to sign in to. The app shows no advertising, and contains no analytics, tracking or crash reporting.</p>
+
+      <h2 id="on-the-phone">What the app keeps on the phone</h2>
+      <p>Everything below is kept in the app's own storage on the phone, which other apps cannot read. It is left out of phone backups: Android backup and transfer to a new phone, and iCloud backup.</p>
+      <h3>Speakers and their consent</h3>
+      <p>Before anyone is recorded, they are registered on the phone. Registering shows or plays the language's consent explanation, and records:</p>
+      <ul>
+        <li>a speaker number, such as <code>spk-3f9a20</code>, made from random numbers and nothing about the person;</li>
+        <li>the language they speak, from the list the language pack gives, or "Other" or "Not sure";</li>
+        <li>what they agreed their recordings may be used for: played to others in the phrasebook, used to train speech and translation tools, or shared outside the project, at least one of the three;</li>
+        <li>a short recording of the speaker saying they agree, which is required;</li>
+        <li>the day they registered, without a time, and which version of the consent explanation they heard.</li>
+      </ul>
+      <p>The app does not ask for or store a speaker's name, phone number, address or location. The speaker keeps their own number, to withdraw with later. Each speaker also has a picture and colour on this phone to help them find their number; this stays on the phone and is never exported or uploaded.</p>
+      <h3>Recordings and checks</h3>
+      <p>Each recording is kept as an audio file, with these details: its text, if any, which may be the text the speaker read aloud or text typed or corrected later, and whether it was read aloud, typed or confirmed by another speaker; the English phrase it answers, if any, and that phrase's id in the language pack; the kind of recording (a phrase, reading aloud, translating or free speech); the language code and the script of its text; the speaker's number; its length and sample rate; the day it was made, without a time; and the version of the app that made it. When one speaker checks another's recording, the app keeps who checked it, whether they marked it good or bad, and any corrected text.</p>
+      <p>A recording that is not saved, such as one recorded again or abandoned, is deleted, and the app clears any left over each time it starts.</p>
+      <h3>Settings and languages</h3>
+      <p>The app keeps the language in use, the script and country chosen in Settings, and whether language updates may download on mobile data. It keeps each language pack it installed, with the address it came from, and any speech model you downloaded or imported.</p>
+      <p>If a language has joined a server, the app keeps that server's address and the access token the server issued to the phone, in the iOS Keychain or in encrypted storage on Android. It also keeps a list of what the server has acknowledged, so that nothing is sent twice. This list holds no audio or text.</p>
+
+      <h2 id="internet">When the app uses the internet</h2>
+      <p>Most of the app works offline. It uses the internet only for the following.</p>
+      <h3>Adding a language</h3>
+      <p>When you scan or paste a language link or a server's join code, the app downloads that language pack from the address given. It accepts only secure (https) addresses, and does not follow a redirect to any other address. A language pack holds phrases, pictures, sounds and fonts, and nothing about any speaker.</p>
+      <h3>Language updates</h3>
+      <p>Each time the app starts, it asks the address each language came from whether there is a new version, and downloads it if there is. It does this only on a network that is not metered, such as Wi-Fi without a data limit, unless you turn on <strong>Download language updates on mobile data</strong> in Settings, Language. That setting is off until you turn it on. When the phone cannot tell whether the network is metered, the app treats it as metered.</p>
+      <h3>Speech models</h3>
+      <p>A speech model downloads only when you tap Download in Settings, from the address the language pack names. You can instead copy the model files to the phone yourself and import them, with no download.</p>
+      <h3>What these downloads reveal</h3>
+      <p>The app adds nothing to these requests that identifies you, a speaker or the phone. As with any download, the server you download from can see the phone's internet address and when the download happened. Because the app checks for language updates when it starts, the address a language came from can see roughly when the app is opened on a network it may use.</p>
+      <h3>Joining a server</h3>
+      <p>A community may run its own server to collect recordings. To join one, you scan or paste a join code from that server in Settings, Server. The phone shows the server's name and asks you before it joins. Each language joins its own server, separately. Joining sends the single-use code to that server, which gives the phone an access token. The phone sends this token with everything it uploads, so the server knows which joined phone sent it.</p>
+      <p><strong>Leave</strong> in Settings asks the server to cancel the token and stops all uploads for that language. A server's operator can also cancel a phone's access. Either way, the phone then sends that server nothing more for that language, until it joins again. Withdrawals of speakers it sent before reach that server only if it joins again as the same phone, with a rejoin code from the server's operator.</p>
+      <h3>Uploads</h3>
+      <p>Only a language that has joined a server uploads anything, and only to that server, over a secure (https) connection. <a href="#uploads">What goes to a community's server</a> describes what is sent.</p>
+
+      <h2 id="uploads">What goes to a community's server</h2>
+      <p>Once a language has joined a server, the phone uploads, for each speaker who agreed to their recordings being used to train speech tools or shared outside the project:</p>
+      <ul>
+        <li>their speaker number, the language they speak, what they agreed to, the day they registered and the version of the consent explanation they heard;</li>
+        <li>their spoken agreement;</li>
+        <li>their recordings, with the details listed under <a href="#on-the-phone">Recordings and checks</a>;</li>
+        <li>checks of their recordings, when the person checking also agreed to training or sharing.</li>
+      </ul>
+      <p>A speaker who agreed only to the phrasebook is never uploaded: they, their recordings and their spoken agreement stay on the phone. The Uploads screen shows which recordings are waiting, uploaded, refused, or staying on the phone.</p>
+      <p>The phone uploads when the app starts or comes back to the screen, after every change such as a new recording, and soon after joining. If the server cannot be reached, it tries again later, waiting longer each time. It uploads for every language that has joined a server, not only the one in use.</p>
+
+      <h2 id="operators">Servers run by communities</h2>
+      <p>Each server is run by its own operator, chosen by the community, not by the app. That operator is responsible for the recordings and other data their server holds: where it is stored, who can see it, how long it is kept, and how it is used. Each operator should publish their own privacy policy. Only join a server run by the data holder the consent explanation names.</p>
+
+      <h2 id="export">Export and share</h2>
+      <p><strong>Export</strong> makes a zip file and opens the phone's share screen. It happens only when you tap Export zip, and the file goes only where you choose to send or save it. The zip holds the same as an upload would: every speaker who agreed to training or sharing and has not withdrawn, with their recordings, spoken agreement and checks. It also lists every speaker who has withdrawn, whatever they agreed to, with four details: their number, the language they speak, the day they registered and the version of the consent explanation they heard, so the person receiving it can remove them. Give it only to your community's data keeper.</p>
+      <p>Every file in the zip carries only the day of the export, not the time of any recording. The app deletes its own copy of the zip as soon as the share screen closes, and clears any left over each time it starts. A copy you saved or sent elsewhere is not deleted by the app.</p>
+
+      <h2 id="withdrawal">Withdrawal</h2>
+      <p>A speaker can withdraw at any time, without giving a reason, by giving their speaker number to someone with the phone, who withdraws them in Speakers. Withdrawal cannot be undone.</p>
+      <p>On the phone, withdrawal deletes the speaker's recordings, their spoken agreement, their picture, every check they made or that was made of their recordings, and any export zip still on the phone. The app keeps four details, marked as withdrawn: their number, the language they speak, the day they registered and the version of the consent explanation they heard. This keeps the number from being given out again, and lets the withdrawal be passed on.</p>
+      <p>If the speaker's details have already been sent to a server, the phone sends their withdrawal to that server, with the same four details, the next time it can reach it, so that the server deletes them too. A withdrawal made on the server reaches the phone the next time the phone sends that server something of that speaker's, and the phone then withdraws them as well. Once a language has left its server, or the operator has cancelled the phone's access, the phone sends that server nothing more, withdrawals included, until it joins again as the same phone with a rejoin code; meanwhile, ask the server's operator directly.</p>
+      <p>The <a href="https://github.com/Antala/rlp-backend">server software published for the app</a> deletes the speaker's recordings, spoken agreement and checks as soon as it receives the withdrawal. It keeps a short record so that the speaker is never added again: their number, the language they speak, the day they registered, the version of the consent explanation they heard, which joined phone sent them, and the day they withdrew. Its daily backups still hold the speaker until they expire, 30 days after the withdrawal, and any snapshot of the data taken before the withdrawal holds them until the server's data steward destroys it. A server is run by its own operator, so see that operator's privacy policy for how theirs handles a withdrawal.</p>
+      <p>An export made after a withdrawal tells the data keeper about it. Copies of earlier exports saved outside the app are not reached by the app, so the data keeper must remove the speaker from them.</p>
+
+      <h2 id="permissions">Permissions</h2>
+      <ul>
+        <li><strong>Microphone:</strong> to record speakers who have given consent, and their spoken agreement.</li>
+        <li><strong>Camera:</strong> only to scan the code that adds a language or joins a server. The app does not take or save photos.</li>
+        <li><strong>Internet</strong> (Android): for the uses described under <a href="#internet">When the app uses the internet</a>.</li>
+        <li><strong>Network state</strong> (Android): only to tell whether the network is metered, to hold language updates back on mobile data.</li>
+        <li><strong>Keep awake</strong> (Android): added by the audio player the app uses, to keep playing a recording while the screen is off.</li>
+      </ul>
+      <p>The app does not ask for your location, contacts, photos or files. When you import a speech model, you choose the files yourself in the phone's file picker.</p>
+
+      <h2 id="children">Children</h2>
+      <p>The app does not ask anyone's age or date of birth, and has no separate steps for children. Every speaker goes through the same consent steps described under <a href="#on-the-phone">Speakers and their consent</a>.</p>
+      <!-- TODO: state the policy on children as speakers (age, guardian consent), once each community and its server operator have agreed it. Nothing in the app enforces one. -->
+
+      <h2 id="contact">Contact</h2>
+      <p>For questions about this policy or the app, contact Antala.</p>
+      <!-- TODO: contact address -->
+      <p class="note">Contact details coming soon.</p>
+      <p>For questions about recordings held on a community's server, contact that server's operator.</p>
+    </div>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <p class="footer-brand"><img src="/images/icon.svg" alt="" width="44" height="44"><span><strong>Words from Home</strong> Your language, in your voice</span></p>
+      <ul>
+        <li><a href="/privacy">Privacy policy</a></li>
+        <li><a href="/support">Support</a></li>
+        <li><a href="https://refugeelanguageproject.org">Refugee Language Project</a></li>
+        <li><a href="https://github.com/Antala/rlp-app">App source</a></li>
+        <li><a href="https://github.com/Antala/rlp-wordsfromhome-site">Site source</a></li>
+      </ul>
+      <p class="fine">Words from Home is published by Antala. This site is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, except the third-party photos in its screenshots, which keep their own licences.</p>
+    </div>
+  </footer>
+</body>
+</html>
