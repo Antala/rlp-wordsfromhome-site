@@ -402,6 +402,12 @@ header.site nav a[aria-current="page"] {
   font-size: 1.1rem;
 }
 
+.showcase .credits {
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
 .card-shot {
   max-width: 24rem;
   margin: 0;

@@ -44,6 +44,16 @@ The palette comes from the app icon: teal `#0F5E63`, cream `#FFF8EE` and orange 
 
 `public/images/icon.svg`, `public/images/mark.svg` and `public/favicon.svg` are drawn from `store/icon/` in rlp-app, and `public/favicon.png` and `public/apple-touch-icon.png` are resized from its `icon.png`. The feature icons are inline SVG drawn for this site. The screenshots are cropped and resized from `store/screenshots/play-phone/`, with their metadata stripped; retake them when the app's screens change.
 
+The Point screenshot shows photos from the app's library, from Wikimedia Commons, resized. Those under CC BY, credited on the home page:
+
+- [“Hope Valley Engine Company No. 6”](https://commons.wikimedia.org/wiki/File:Hope_Valley_Engine_Company_No._6.jpg) by Candeadly, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [“Pills”](https://commons.wikimedia.org/wiki/File:Pills_-_Flickr_-_Rod_Senna.jpg) by Rodrigo Senna, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- [“Asthma Inhaler”](https://commons.wikimedia.org/wiki/File:Asthma_Inhaler_(29142961342).jpg) by NIAID, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- [“Plåster - Adhesive bandage - 2025”](https://commons.wikimedia.org/wiki/File:Pl%C3%A5ster_-_Adhesive_bandage_-_2025.jpg) by Jonn Leffmann, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [“Corona surgical face mask”](https://commons.wikimedia.org/wiki/File:Corona_surgical_face_mask_(50576541318).jpg) by dronepicr, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+
+The clock, ambulance, thermometer and bandage are public domain or CC0. A new screenshot showing other photos must credit them the same way, from `assets/pictures/photos/credits.json` in rlp-app.
+
 ## Licence
 
-[CC BY 4.0](LICENSE).
+[CC BY 4.0](LICENSE), except the third-party photos in the screenshots, which keep their own licences, listed above.
