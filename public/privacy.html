@@ -42,8 +42,8 @@
           <li>There is no account, no advertising, no analytics and no crash reporting.</li>
           <li>A speaker is a random number, never a name. The app does not store names, phone numbers or locations.</li>
           <li>Recordings stay on the phone unless you export them yourself, or the phone joins your community's server.</li>
-          <li>Only speakers who agreed to training or sharing are ever uploaded or exported, apart from the number of a speaker who has withdrawn, so that their withdrawal can be passed on.</li>
-          <li>A speaker can withdraw at any time. Their recordings are deleted on the phone, and on the server if the phone has sent them there.</li>
+          <li>Only speakers who agreed to training or sharing are ever uploaded or exported. The one exception is a withdrawal: it passes on four details of a withdrawn speaker, whatever they agreed to, so that they can be removed everywhere.</li>
+          <li>A speaker can withdraw at any time. Their recordings are deleted on the phone, and the withdrawal is sent to the server if the phone has sent them there and is still joined to it.</li>
         </ul>
       </div>
 
@@ -81,7 +81,7 @@
       </ul>
       <p>The app does not ask for or store a speaker's name, phone number, address or location. The speaker keeps their own number, to withdraw with later. Each speaker also has a picture and colour on this phone to help them find their number; this stays on the phone and is never exported or uploaded.</p>
       <h3>Recordings and checks</h3>
-      <p>Each recording is kept as an audio file, with the text typed for it, if any, the English phrase it answers, the speaker's number, its length, the day it was made, without a time, and the version of the app that made it. When one speaker checks another's recording, the app keeps who checked it, whether they marked it good or bad, and any corrected text.</p>
+      <p>Each recording is kept as an audio file, with these details: its text, if any, which may be the text the speaker read aloud or text typed or corrected later, and whether it was read aloud, typed or confirmed by another speaker; the English phrase it answers, if any, and that phrase's id in the language pack; the kind of recording (a phrase, reading aloud, translating or free speech); the language code and the script of its text; the speaker's number; its length and sample rate; the day it was made, without a time; and the version of the app that made it. When one speaker checks another's recording, the app keeps who checked it, whether they marked it good or bad, and any corrected text.</p>
       <p>A recording that is not saved, such as one recorded again or abandoned, is deleted, and the app clears any left over each time it starts.</p>
       <h3>Settings and languages</h3>
       <p>The app keeps the language in use, the script and country chosen in Settings, and whether language updates may download on mobile data. It keeps each language pack it installed, with the address it came from, and any speech model you downloaded or imported.</p>
@@ -99,7 +99,7 @@
       <p>The app adds nothing to these requests that identifies you, a speaker or the phone. As with any download, the server you download from can see the phone's internet address and when the download happened. Because the app checks for language updates when it starts, the address a language came from can see roughly when the app is opened on a network it may use.</p>
       <h3>Joining a server</h3>
       <p>A community may run its own server to collect recordings. To join one, you scan or paste a join code from that server in Settings, Server. The phone shows the server's name and asks you before it joins. Each language joins its own server, separately. Joining sends the single-use code to that server, which gives the phone an access token. The phone sends this token with everything it uploads, so the server knows which joined phone sent it.</p>
-      <p><strong>Leave</strong> in Settings asks the server to cancel the token and stops all uploads for that language. A server's operator can also cancel a phone's access, and the phone then stops uploading.</p>
+      <p><strong>Leave</strong> in Settings asks the server to cancel the token and stops all uploads for that language. A server's operator can also cancel a phone's access. Either way, the phone then sends that server nothing more for that language, withdrawals included.</p>
       <h3>Uploads</h3>
       <p>Only a language that has joined a server uploads anything, and only to that server, over a secure (https) connection. <a href="#uploads">What goes to a community's server</a> describes what is sent.</p>
 
@@ -118,13 +118,13 @@
       <p>Each server is run by its own operator, chosen by the community, not by the app. That operator is responsible for the recordings and other data their server holds: where it is stored, who can see it, how long it is kept, and how it is used. Each operator should publish their own privacy policy. Only join a server run by the data holder the consent explanation names.</p>
 
       <h2 id="export">Export and share</h2>
-      <p><strong>Export</strong> makes a zip file and opens the phone's share screen. It happens only when you tap Export zip, and the file goes only where you choose to send or save it. The zip holds the same as an upload would: every speaker who agreed to training or sharing and has not withdrawn, with their recordings, spoken agreement and checks. It also lists the number of every speaker who has withdrawn, so the person receiving it can remove them. Give it only to your community's data keeper.</p>
+      <p><strong>Export</strong> makes a zip file and opens the phone's share screen. It happens only when you tap Export zip, and the file goes only where you choose to send or save it. The zip holds the same as an upload would: every speaker who agreed to training or sharing and has not withdrawn, with their recordings, spoken agreement and checks. It also lists every speaker who has withdrawn, whatever they agreed to, with four details: their number, the language they speak, the day they registered and the version of the consent explanation they heard, so the person receiving it can remove them. Give it only to your community's data keeper.</p>
       <p>Every file in the zip carries only the day of the export, not the time of any recording. The app deletes its own copy of the zip as soon as the share screen closes, and clears any left over each time it starts. A copy you saved or sent elsewhere is not deleted by the app.</p>
 
       <h2 id="withdrawal">Withdrawal</h2>
       <p>A speaker can withdraw at any time, without giving a reason, by giving their speaker number to someone with the phone, who withdraws them in Speakers. Withdrawal cannot be undone.</p>
-      <p>On the phone, withdrawal deletes the speaker's recordings, their spoken agreement, their picture, every check they made or that was made of their recordings, and any export zip still on the phone. The app keeps their number, marked as withdrawn, with the language they speak and the day they registered, so that the number is never given out again and the withdrawal can be passed on.</p>
-      <p>If the speaker's details have already been sent to a server, the phone sends their withdrawal to that server, the next time it can reach it, so that the server deletes them too. If the server tells the phone that a speaker has withdrawn, the phone withdraws them as well. Once a language has left its server, the phone sends that server nothing more, including withdrawals; ask the server's operator directly.</p>
+      <p>On the phone, withdrawal deletes the speaker's recordings, their spoken agreement, their picture, every check they made or that was made of their recordings, and any export zip still on the phone. The app keeps four details, marked as withdrawn: their number, the language they speak, the day they registered and the version of the consent explanation they heard. This keeps the number from being given out again, and lets the withdrawal be passed on.</p>
+      <p>If the speaker's details have already been sent to a server, the phone sends their withdrawal to that server, with the same four details, the next time it can reach it, so that the server deletes them too. A withdrawal made on the server reaches the phone the next time the phone sends that server something of that speaker's, and the phone then withdraws them as well. Once a language has left its server, or the operator has cancelled the phone's access, the phone sends that server nothing more, withdrawals included; ask the server's operator directly.</p>
       <p>An export made after a withdrawal tells the data keeper about it. Copies of earlier exports saved outside the app are not reached by the app, so the data keeper must remove the speaker from them.</p>
 
       <h2 id="permissions">Permissions</h2>
@@ -139,7 +139,7 @@
 
       <h2 id="children">Children</h2>
       <p>The app does not ask anyone's age or date of birth, and has no separate steps for children. Every speaker goes through the same consent steps described under <a href="#on-the-phone">Speakers and their consent</a>.</p>
-      <!-- TODO: state the policy on children as speakers (age, guardian consent), once the community and the server operators have agreed it. Nothing in the app enforces one. -->
+      <!-- TODO: state the policy on children as speakers (age, guardian consent), once each community and its server operator have agreed it. Nothing in the app enforces one. -->
 
       <h2 id="contact">Contact</h2>
       <p>For questions about this policy or the app, contact Antala.</p>
