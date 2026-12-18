@@ -40,8 +40,8 @@ export default {
   },
 };
 
-// Returns the inclusive [start, end] of a single byte range, "unsatisfiable" when it starts past
-// the file, or null for anything else, which is served whole.
+// Returns the inclusive [start, end] of a single byte range, "unsatisfiable" when no byte of the
+// file is in it, or null for anything else, which is served whole.
 function parseRange(range, size) {
   const match = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
   if (!match || (match[1] === "" && match[2] === "")) {
