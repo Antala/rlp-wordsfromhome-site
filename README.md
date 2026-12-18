@@ -5,6 +5,7 @@ The website for Words from Home, the Refugee Language Project's phrasebook and v
 ```
 public/            the site, served as it is
   index.html       home: what the app does
+  getting-started.html  getting started: install, add a language, take part as a speaker, served at /getting-started
   privacy.html     privacy policy, served at /privacy, linked from Google Play and the App Store
   support.html     support, served at /support
   404.html         page not found
@@ -34,7 +35,7 @@ make serve    # wrangler dev, with clean URLs and the 404 page as deployed (need
 
 ## Deploy
 
-`wrangler.jsonc` serves `public/` as a Worker named `rlp-wordsfromhome-site`, with `/privacy` and `/support` as clean URLs and `404.html` for anything else. Deploy with `npx wrangler deploy`. TODO: add the wordsfromhome.app custom domain route to `wrangler.jsonc` once the zone is on the Cloudflare account.
+`wrangler.jsonc` serves `public/` as a Worker named `rlp-wordsfromhome-site`, with `/getting-started`, `/privacy` and `/support` as clean URLs and `404.html` for anything else. Deploy with `npx wrangler deploy`. TODO: add the wordsfromhome.app custom domain route to `wrangler.jsonc` once the zone is on the Cloudflare account.
 
 ## Design
 
