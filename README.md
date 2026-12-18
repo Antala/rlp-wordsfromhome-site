@@ -12,7 +12,8 @@ public/                 the site, served as it is
   style.css             the one stylesheet, light and dark
   _headers              security headers, including a content security policy
   images/               the app icon and mark as SVG, and screenshots
-  review/               a demo language pack for App Review and for trying the app, at /review/pack.json
+  review/               for App Review and anyone trying the app: a demo language pack at /review/pack.json,
+                        two videos of the app, ios.mp4 and android.mp4, and a page linking them at /review/
 scripts/check_site.py   the checks `make test` runs
 tests/                  unit tests for those checks
 wrangler.jsonc          Cloudflare Workers static assets
@@ -60,6 +61,10 @@ The clock, ambulance, thermometer and bandage are public domain or CC0. A new sc
 
 `public/review/` is a made-up language pack, "My language", for App Review and for anyone trying the app: add it by pasting `https://wordsfromhome.app/review/pack.json` on Add a language. It is rlp-docs' starter pack with a consent explanation that says it is a demo, a generated tone as its audio, and the placeholder flag off, so that a release build can register a speaker. It names no real language, community, place or person. Check it after any change by running `go run ./cmd/rlp-backend pack check <this repository>/public/review` in an rlp-backend checkout, keep each file's size and SHA-256 in `pack.json` up to date, and raise `version` with every change, and `consent_explanation.version` whenever its text or audio changes, as a phone that has the pack takes an update only when `version` changes.
 
+## Review videos
+
+`public/review/ios.mp4` and `public/review/android.mp4` walk through the app with the demo pack, for App Review and Google Play's app access: adding the language, the phrasebook, Point, registering a speaker, recording a phrase, and an organiser making a join code on a local rlp-backend and the phone joining it. They were recorded in the iOS Simulator and the Android emulator with made-up speakers, with a synthetic English narration, and are H.264 and AAC at 1080×1920. Every speaker and server in them is made up. `public/review/index.html` links them, with the credits for the CC BY photos they show. Retake them when the app's screens change.
+
 ## Licence
 
-[CC BY 4.0](LICENSE), except the third-party photos in the screenshots, which keep their own licences, listed above.
+[CC BY 4.0](LICENSE), except the third-party photos in the screenshots and videos, which keep their own licences, listed above and on `/review/`.
