@@ -160,15 +160,11 @@ def check_stylesheets(public: Path) -> list[str]:
     return errors
 
 
-def main() -> int:
-    if len(sys.argv) != 2:
-        print(__doc__.strip().splitlines()[-1], file=sys.stderr)
-        return 2
-    public = Path(sys.argv[1])
+def check_site(public: Path) -> list[str]:
+    """Every fault found in the site in [public]; empty when it passes."""
     pages = sorted(public.rglob("*.html"))
     if not pages:
-        print(f"no pages in {public}", file=sys.stderr)
-        return 1
+        return [f"no pages in {public}"]
 
     parsed = {}
     for page in pages:
@@ -181,12 +177,20 @@ def main() -> int:
     errors += check_todos(public)
     if not (public / "404.html").is_file():
         errors.append("no 404.html")
+    return errors
 
+
+def main() -> int:
+    if len(sys.argv) != 2:
+        print(__doc__.strip().splitlines()[-1], file=sys.stderr)
+        return 2
+    public = Path(sys.argv[1])
+    errors = check_site(public)
     for error in errors:
         print(error, file=sys.stderr)
     if errors:
         return 1
-    print(f"{len(pages)} pages checked")
+    print(f"{len(list(public.rglob('*.html')))} pages checked")
     return 0
 
 
