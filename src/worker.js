@@ -10,10 +10,15 @@ export default {
     const headers = new Headers(asset.headers);
     headers.set("accept-ranges", "bytes");
     const range = request.headers.get("range");
-    if (request.method !== "GET" || !range) {
+    // A range is valid only against the version it was asked of, so a stale If-Range gets the whole file.
+    const ifRange = request.headers.get("if-range");
+    const stale = ifRange !== null && ifRange !== asset.headers.get("etag");
+    if (request.method !== "GET" || !range || stale) {
       return new Response(asset.body, { status: 200, headers });
     }
 
+    // The body is read decoded, so no encoding the asset was stored with applies to the slice.
+    headers.delete("content-encoding");
     const body = await asset.arrayBuffer();
     const size = body.byteLength;
     const bounds = parseRange(range, size);
@@ -21,7 +26,10 @@ export default {
       return new Response(body, { status: 200, headers });
     }
     if (bounds === "unsatisfiable") {
-      return new Response(null, { status: 416, headers: { "content-range": `bytes */${size}` } });
+      headers.delete("content-type");
+      headers.delete("content-length");
+      headers.set("content-range", `bytes */${size}`);
+      return new Response(null, { status: 416, headers });
     }
 
     const [start, end] = bounds;

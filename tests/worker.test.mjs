@@ -12,16 +12,19 @@ const env = {
       if (path !== "/review/ios.mp4") {
         return new Response("not found", { status: 404 });
       }
-      return new Response(body, {
-        headers: { "content-type": "video/mp4", "x-content-type-options": "nosniff" },
+      if (request.headers.get("if-none-match") === '"v1"') {
+        return new Response(null, { status: 304, headers: { etag: '"v1"' } });
+      }
+      return new Response(request.method === "HEAD" ? null : body, {
+        headers: { "content-type": "video/mp4", "x-content-type-options": "nosniff", etag: '"v1"' },
       });
     },
   },
 };
 
-function get(path, range) {
-  const headers = range ? { range } : {};
-  return worker.fetch(new Request(`https://example.test${path}`, { headers }), env);
+function get(path, range, init = {}) {
+  const headers = { ...(range ? { range } : {}), ...init.headers };
+  return worker.fetch(new Request(`https://example.test${path}`, { ...init, headers }), env);
 }
 
 test("a plain GET returns the whole file and advertises ranges", async () => {
@@ -65,6 +68,27 @@ test("a range starting past the file is unsatisfiable", async () => {
   const response = await get("/review/ios.mp4", "bytes=1000-");
   assert.equal(response.status, 416);
   assert.equal(response.headers.get("content-range"), "bytes */1000");
+  assert.equal(response.headers.get("x-content-type-options"), "nosniff");
+});
+
+test("an If-Range that matches returns the range, and one that does not returns the whole file", async () => {
+  const current = await get("/review/ios.mp4", "bytes=0-99", { headers: { "if-range": '"v1"' } });
+  assert.equal(current.status, 206);
+  const stale = await get("/review/ios.mp4", "bytes=0-99", { headers: { "if-range": '"v0"' } });
+  assert.equal(stale.status, 200);
+  assert.equal((await stale.arrayBuffer()).byteLength, 1000);
+});
+
+test("a HEAD advertises ranges without a body", async () => {
+  const response = await get("/review/ios.mp4", "bytes=0-99", { method: "HEAD" });
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("accept-ranges"), "bytes");
+  assert.equal(response.body, null);
+});
+
+test("a not-modified answer is passed through", async () => {
+  const response = await get("/review/ios.mp4", "bytes=0-99", { headers: { "if-none-match": '"v1"' } });
+  assert.equal(response.status, 304);
 });
 
 test("a malformed or multi-part range returns the whole file", async () => {
