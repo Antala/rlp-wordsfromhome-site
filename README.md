@@ -68,6 +68,8 @@ The clock, ambulance, thermometer and bandage are public domain or CC0. A new sc
 
 TODO: retake `ios.mp4` in the iOS Simulator; it still shows the eight-button home and the recording screen without the speaker above the microphone, which `android.mp4` already shows.
 
+TODO: retake the dashboard stills in both videos, whose join page says to open Settings, then Server, without Volunteers and settings first.
+
 ## Licence
 
 [CC BY 4.0](LICENSE), except the third-party photos in the screenshots and videos, which keep their own licences, listed above and on `/review/`.
