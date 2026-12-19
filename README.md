@@ -46,7 +46,7 @@ The palette comes from the app icon: teal `#0F5E63`, cream `#FFF8EE` and orange 
 
 ## Images
 
-`public/images/icon.svg`, `public/images/mark.svg` and `public/favicon.svg` are drawn from `store/icon/` in rlp-app, and `public/favicon.png` and `public/apple-touch-icon.png` are resized from its `icon.png`. The feature icons are inline SVG drawn for this site. The Point and consent screenshots are cropped and resized from `store/screenshots/play-phone/`. The home screenshot is from the iOS Simulator (iPhone 17 Pro Max, light appearance, status bar at 9:41) running rlp-app's main branch with a pack's files placed in the app's container, cropped below the title so that no language is named. All have their metadata stripped; retake them when the app's screens change.
+`public/images/icon.svg`, `public/images/mark.svg` and `public/favicon.svg` are drawn from `store/icon/` in rlp-app, and `public/favicon.png` and `public/apple-touch-icon.png` are resized from its `icon.png`. The feature icons are inline SVG drawn for this site. The home, Point and consent screenshots are cropped and resized from `store/screenshots/play-phone/`, the home screenshot below the title so that no language is named. All have their metadata stripped; retake them when the app's screens change.
 
 The Point screenshot shows photos from the app's library, from Wikimedia Commons, cropped and resized. Those under CC BY, credited on the home page:
 
@@ -65,6 +65,8 @@ The clock, ambulance, thermometer and bandage are public domain or CC0. A new sc
 ## Review videos
 
 `public/review/ios.mp4` and `public/review/android.mp4` walk through the app with the demo pack, for App Review and Google Play's app access: adding the language, the phrasebook, Point, registering a speaker, recording a phrase, and an organiser making a join code on a local rlp-backend and the phone joining it. They were recorded in the iOS Simulator and the Android emulator with made-up speakers, with a synthetic English narration, and are H.264 and AAC at 1080×1920. Every speaker in them is made up, and the server is a local test server. `public/review/index.html` links them, with the credits for the CC BY photos they show. Retake them when the app's screens change.
+
+TODO: retake `ios.mp4` in the iOS Simulator; it still shows the eight-button home and the recording screen without the speaker above the microphone, which `android.mp4` already shows.
 
 ## Licence
 
