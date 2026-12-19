@@ -66,8 +66,6 @@ The clock, ambulance, thermometer and bandage are public domain or CC0. A new sc
 
 `public/review/ios.mp4` and `public/review/android.mp4` walk through the app with the demo pack, for App Review and Google Play's app access: adding the language, the phrasebook, Point, registering a speaker, recording a phrase, and an organiser making a join code on a local rlp-backend and the phone joining it. They were recorded in the iOS Simulator and the Android emulator with made-up speakers, with a synthetic English narration, and are H.264 and AAC at 1080×1920. Every speaker in them is made up, and the server is a local test server. `public/review/index.html` links them, with the credits for the CC BY photos they show. Retake them when the app's screens change.
 
-TODO: retake `ios.mp4` in the iOS Simulator; it still shows the eight-button home and the recording screen without the speaker above the microphone, which `android.mp4` already shows.
-
 TODO: retake the dashboard stills in both videos, whose join page says to open Settings, then Server, without Volunteers and settings first.
 
 ## Licence
